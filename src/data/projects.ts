@@ -96,7 +96,7 @@ export const projects: Project[] = [
   },
   { slug: 'astrophel-network', title: 'Astrophel network', tags: ['pfSense', 'AD', 'Python'], hook: ['~40%', 'less hardware spend, plus a firewall brief every night'], shot: 'screenshot: the 21:00 brief email (redacted)' },
   { slug: 'nasa-ntrs-mcp', title: 'NASA NTRS MCP', tags: ['MCP', 'Python'], hook: ["NASA's archive", 'searchable from inside Claude'], shot: 'screenshot: Claude answering from NTRS', repo: 'https://github.com/starshiptr/nasa-ntrs-mcp' },
-  { slug: 'personal-dashboard', title: 'Personal dashboard', tags: ['Streamlit', 'SQLite', 'EC2'], hook: ['Live on EC2,', 'my own spending tracker, built from scratch'], shot: 'screenshot: the dashboard (no real figures)' },
+  { slug: 'personal-dashboard', title: 'Personal dashboard', tags: ['Streamlit', 'SQLite', 'EC2'], hook: ['~$12 a month', 'on EC2, my own spending tracker built from scratch'], shot: 'screenshot: the dashboard (no real figures)' },
   { slug: 'spotify-esp32', title: 'Spotify ESP32 controller', tags: ['ESP32', 'C++'], hook: ['Hardware', 'Spotify controller that shows album art'], shot: 'photo: the controller showing album art' },
   { slug: 'school-network', title: 'School network', tags: ['Proxmox', 'pfSense', 'VLANs'], hook: ['~100–150 devices', 'on Proxmox, pfSense and VLANs, then handed over'], shot: 'diagram: the VLAN layout (anonymised)' },
 ];
