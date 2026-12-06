@@ -31,6 +31,6 @@ export const shipped = [
   { p: 'nasa-ntrs-mcp', w: "NASA's archive inside Claude", s: 'public repo' },
   { p: 'spotify-esp32', w: 'hardware Spotify controller', s: '[₹ parts] in parts' },
   { p: 'astrophel-firewall', w: 'default-deny + nightly brief', s: 'since Sep 2026' },
-  { p: 'personal-dashboard', w: 'spending tracker on EC2', s: '[$ per month] on AWS' },
+  { p: 'personal-dashboard', w: 'spending tracker on EC2', s: '~$12 a month on AWS' },
   { p: 'portfolio', w: 'this site, Terraform on AWS', s: 'in progress' },
 ];
