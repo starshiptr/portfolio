@@ -39,7 +39,11 @@ p { margin: 0; }
 .t-intro { grid-area: intro; display: flex; flex-direction: column; gap: 12px; }
 .t-me { grid-area: me; padding: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
 .t-cur { grid-area: cur; display: flex; flex-direction: column; gap: 14px; }
-.stat { font-size: clamp(40px, 3.6vw, 58px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+.cur-body { flex-grow: 1; display: flex; flex-direction: column; justify-content: space-evenly; align-items: center; text-align: center; gap: 18px; }
+.cur-org { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cur-logo { width: 72px; height: 72px; border-radius: 18px; background: #f4f2ef; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.cur-stat { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding-top: 18px; border-top: 1px solid var(--line); }
+.stat { font-size: clamp(36px, 3.2vw, 52px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
 .t-mood { grid-area: mood; display: flex; flex-direction: column; }
 .t-contact { grid-area: contact; background: var(--tile-2); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
 .t-exp { grid-area: exp; display: flex; flex-direction: column; gap: 16px; padding: 18px 22px; }
@@ -54,11 +58,12 @@ p { margin: 0; }
 .dots { position: absolute; right: 12px; bottom: 10px; display: flex; gap: 6px; }
 .dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: .3; transition: opacity .9s; }
 .dots span.on { opacity: 1; }
-.rows > * { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-top: 1px solid var(--line); font-size: 15px; transition: padding .2s ease-out; }
+.rows > * { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 14px 4px; border-top: 1px solid var(--line); font-size: 15px; transition: padding .2s ease-out; }
 .rows > :last-child { border-bottom: 1px solid var(--line); }
 .rows > :hover { padding-left: 10px; }
-.contact .ic { all: unset; cursor: pointer; }
-.contact svg { width: 24px; height: 24px; display: block; stroke: var(--accent); }
+.contact .ic { all: unset; cursor: pointer; transition: transform .2s; }
+.contact .ic:hover { transform: translateY(-2px); }
+.contact svg { width: 32px; height: 32px; display: block; stroke: var(--accent); }
 .contact .grow { flex-grow: 1; }
 .marquee { flex-grow: 1; display: flex; align-items: center; overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }

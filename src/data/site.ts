@@ -10,7 +10,10 @@ export const site = {
 
 export const typedWords = ['running.', 'secure.', 'backed up.', 'documented.'];
 
-export const skills = ['AWS', 'Terraform', 'Linux', 'pfSense', 'Python', 'AI agents'];
+export const skills = [
+  'AWS', 'Terraform', 'GitHub Actions', 'Linux', 'Windows Server', 'Active Directory',
+  'pfSense', 'Proxmox', 'VLANs', 'Tailscale', 'Cloudflare', 'Python', 'MCP servers', 'AI agents',
+];
 
 export const moodPhotos = ['photo 1 of 3: my PC', 'photo 2 of 3: the desk at night', 'photo 3 of 3: the rack at work'];
 
@@ -22,6 +25,7 @@ export const experience = [
 
 // Astrophel numbers on the currently-at tile. 40% is the resume figure (workstations -> RDS).
 export const atWork = [
+  { v: '6', k: 'projects shipped for Astrophel' },
   { v: '~40%', k: 'less hardware spend, workstations moved onto RDS' },
   { v: '21:00', k: 'firewall brief, every night' },
 ];
