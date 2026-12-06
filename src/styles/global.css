@@ -74,13 +74,17 @@ p { margin: 0; }
 .marquee .item { flex: none; display: flex; flex-direction: column; gap: 4px; padding: 14px 28px; border-left: 1px solid #222224; width: 260px; }
 
 /* projects */
-.work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 12px; }
+/* ponytail: 6-col grid so pairs split 50/50 and the last row splits in thirds */
+.work { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 14px; }
+.work .wk { grid-column: span 2; }
 .wk h2::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin: 0 10px 3px 0; vertical-align: middle; }
-.work .big { grid-column: span 2; }
-.shot { height: 330px; border-radius: 18px; background: #18181a; border: 1px solid var(--line); position: relative; overflow: hidden; }
+.work .big { grid-column: span 3; }
+.shot { height: 330px; border-radius: 18px; background: #18181a; border: 1px solid #3a3a3e; position: relative; overflow: hidden; transition: border-color .25s; }
+.wk:hover .shot { border-color: #55555a; }
 .shot .ph { position: absolute; inset: 12px; transition: transform .5s var(--ease); }
 .shot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s var(--ease); }
 .shot-img.center { object-position: center 60%; }
+.shot-img.left { object-position: left top; }
 .wk:hover .shot .ph, .wk:hover .shot-img { transform: scale(1.025); }
 .cta { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s; }
 .wk:hover .cta, .wk:focus-within .cta { opacity: 1; transform: none; }
@@ -133,6 +137,7 @@ td { padding: 9px 14px; border-top: 1px solid var(--line); }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas: "intro intro" "me me" "mood mood" "mood mood" "contact cur" "exp exp" "ship ship"; }
   .work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work .wk, .work .big { grid-column: auto; }
 }
 @media (max-width: 760px) {
   .csec, .steps { grid-template-columns: minmax(0, 1fr) !important; }

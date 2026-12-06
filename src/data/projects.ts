@@ -25,6 +25,7 @@ export type Project = {
   shot: string; // placeholder text, shown until `img` exists
   img?: string; // file in public/img
   center?: boolean; // crop around the middle instead of the top (portrait photos)
+  left?: boolean; // pin wide screenshots to the left edge so titles aren't cut
   big?: boolean;
   repo?: string;
   case?: CaseStudy;
@@ -98,11 +99,12 @@ export const projects: Project[] = [
       ],
     },
   },
-  { slug: 'astrophel-network', img: '/img/rack.jpg', title: 'Astrophel network', tags: ['pfSense', 'AD', 'Python'], hook: ['40%', 'less hardware spend, plus a firewall brief every night'], shot: 'screenshot: the 21:00 brief email (redacted)', repo: 'https://github.com/starshiptr/Office-IT-Infrastructure' },
+  { slug: 'astrophel-network', big: true, img: '/img/rack.jpg', title: 'Astrophel network', tags: ['pfSense', 'AD', 'Python'], hook: ['40%', 'less hardware spend, plus a firewall brief every night'], shot: 'screenshot: the 21:00 brief email (redacted)', repo: 'https://github.com/starshiptr/Office-IT-Infrastructure' },
   {
     slug: 'portfolio',
     title: 'This site',
     img: '/img/portfolio.jpg',
+    big: true,
     tags: ['Terraform', 'AWS', 'GitHub Actions'],
     hook: ['0 stored keys', 'Terraform on S3 + CloudFront, deployed over OIDC'],
     shot: 'screenshot: this site',
@@ -159,7 +161,7 @@ export const projects: Project[] = [
       ],
     },
   },
-  { slug: 'personal-dashboard', img: '/img/dashboard.jpg', big: true, title: 'Personal dashboard', tags: ['Streamlit', 'SQLite', 'EC2'], hook: ['~$12 a month', 'on EC2, my own spending tracker built from scratch'], shot: 'screenshot: the dashboard (no real figures)', repo: 'https://github.com/starshiptr/personal-dashboard' },
+  { slug: 'personal-dashboard', img: '/img/dashboard.jpg', big: true, left: true, title: 'Personal dashboard', tags: ['Streamlit', 'SQLite', 'EC2'], hook: ['~$12 a month', 'on EC2, my own spending tracker built from scratch'], shot: 'screenshot: the dashboard (no real figures)', repo: 'https://github.com/starshiptr/personal-dashboard' },
   { slug: 'nasa-ntrs-mcp', img: '/img/nasa-ntrs.png', title: 'NASA NTRS MCP', tags: ['MCP', 'Python'], hook: ["NASA's archive", 'searchable from inside Claude'], shot: 'screenshot: Claude answering from NTRS', repo: 'https://github.com/starshiptr/nasa-ntrs-mcp' },
   { slug: 'spotify-esp32', img: '/img/spotify.jpg', center: true, title: 'Spotify ESP32 controller', tags: ['ESP32', 'C++'], hook: ['Hardware', 'Spotify controller that shows album art'], shot: 'photo: the controller showing album art', repo: 'https://github.com/starshiptr/Spotify-Esp32-TFT-Controller' },
   { slug: 'school-network', img: '/img/school-topology.jpg', title: 'School network', tags: ['Proxmox', 'pfSense', 'VLANs'], hook: ['~100–150 devices', 'on Proxmox, pfSense and VLANs, then handed over'], shot: 'diagram: the VLAN layout (anonymised)', repo: 'https://github.com/starshiptr/school-network-deployment' },

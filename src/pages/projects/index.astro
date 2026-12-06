@@ -9,7 +9,7 @@ import { projects } from '../../data/projects';
     {projects.map((p) => (
       <article class={`wk ${p.big ? 'big' : ''}`}>
         <div class="shot">
-          {p.img ? <img class={`shot-img ${p.center ? 'center' : ''}`} src={p.img} alt={p.shot} loading="lazy" /> : <div class="ph">{p.shot}</div>}
+          {p.img ? <img class={`shot-img ${p.center ? 'center' : ''} ${p.left ? 'left' : ''}`} src={p.img} alt={p.shot} loading="lazy" /> : <div class="ph">{p.shot}</div>}
           <div class="cta">
             {p.case ? <a class="btn" href={`/projects/${p.slug}/`}>View project</a> : <span class="btn off">Case study soon</span>}
             {p.repo && <a class="btn" href={p.repo}>GitHub</a>}

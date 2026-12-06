@@ -32,7 +32,7 @@ export const experience = [
 export const atWork = [
   { v: '6', k: 'projects shipped for Astrophel' },
   { v: '40%', k: 'less hardware spend, workstations moved onto RDS' },
-  { v: '21:00', k: 'firewall brief, every night' },
+  { v: '0', k: 'unplanned downtime moving the office to a new firewall' },
 ];
 
 export const shipped = [
