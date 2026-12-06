@@ -2,9 +2,9 @@
 
 export const site = {
   name: 'Isaac Louis',
-  email: '', // TODO: your email (copy button stays hidden while empty)
+  email: 'starshiptrooper902@gmail.com',
   github: 'https://github.com/starshiptr',
-  linkedin: '', // TODO: your LinkedIn URL
+  linkedin: 'https://www.linkedin.com/in/isaac-louis',
   resume: '/resume.pdf', // TODO: drop resume.pdf into public/
 };
 
@@ -19,13 +19,13 @@ export const skills = [
 export const moodPhotos = [
   { src: '/img/pc-loop.mp4', poster: '/img/pc-loop-poster.jpg', alt: 'My PC build, red lighting', video: true },
   { src: '/img/rack.jpg', alt: 'The network rack I built at Astrophel' },
-  { src: '/img/spotify.jpg', alt: 'My ESP32 Spotify controller showing album art' },
+  { src: '/img/pc.jpg', alt: 'My PC build' },
 ];
 
 export const experience = [
-  { when: 'Mar 2025 – now', role: 'IT Specialist', org: 'Astrophel Aerospace', what: 'Office network, pfSense firewall, Active Directory, nightly automation and an AI voice-note brief pipeline.' },
+  { when: 'Mar 2025 – now', role: 'Infrastructure Engineer', org: 'Astrophel Aerospace', what: 'Office network, pfSense firewall, Active Directory, nightly automation and an AI voice-note brief pipeline.' },
   { when: 'Jun 2026', role: 'Network consultant', org: 'a school (client)', what: 'Designed and deployed Proxmox, pfSense and VLANs, then handed over.' },
-  { when: '2025 – 2029', role: 'B.Tech ', org: 'Chennai', what: 'Studying while working. DNA data storage research on the side.' },
+  { when: '2025 – 2029', role: 'B.Tech', org: 'Chennai', what: 'Studying while working. DNA data storage research on the side.' },
 ];
 
 // Astrophel numbers on the currently-at tile. 40% is the resume figure (workstations -> RDS).
