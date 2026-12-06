@@ -57,7 +57,7 @@ p { margin: 0; }
 .contact a, .contact button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-top: 1px solid var(--line); font-size: 15px; transition: padding .2s ease-out; }
 .contact a:last-child { border-bottom: 1px solid var(--line); }
 .contact a:hover, .contact button:hover { padding-left: 10px; }
-.contact svg { width: 18px; height: 18px; flex: none; stroke: var(--muted); }
+.contact svg { width: 18px; height: 18px; flex: none; stroke: var(--accent); }
 .contact .grow { flex-grow: 1; }
 .marquee { flex-grow: 1; display: flex; align-items: center; overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }

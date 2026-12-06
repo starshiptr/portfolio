@@ -63,13 +63,18 @@ const loop = [...shipped, ...shipped]; // doubled so the marquee wraps seamlessl
 
     <section class="tile t-exp">
       <span class="lbl">~/experience</span>
-      {experience.map((e) => (
-        <div style="display:flex;flex-direction:column;gap:4px;padding-top:14px;border-top:1px solid var(--line)">
-          <p class="mono faint" style="font-size:12px">{e.when}</p>
-          <p style="font-size:19px;font-weight:600;letter-spacing:-.02em">{e.role} <span class="muted" style="font-weight:400">· {e.org}</span></p>
-          <p class="muted">{e.what}</p>
-        </div>
-      ))}
+      <div style="display:flex;flex-direction:column;flex-grow:1;justify-content:space-around">
+        {experience.map((e) => (
+          <div style="display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 22px;padding:16px 0;border-top:1px solid var(--line)">
+            <span class="mono faint" style="font-size:13px;padding-top:4px;min-width:8.5em">{e.when}</span>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <span style="font-weight:600;font-size:19px;letter-spacing:-.01em">{e.role}</span>
+              <span style="font-size:15px;color:var(--ink-2)">{e.org}</span>
+              <span class="muted" style="font-size:14px">{e.what}</span>
+            </div>
+          </div>
+        ))}
+      </div>
     </section>
 
     <section class="tile t-ship">
