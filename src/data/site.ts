@@ -4,7 +4,7 @@ export const site = {
   name: 'Isaac Louis',
   email: 'starshiptrooper902@gmail.com',
   github: 'https://github.com/starshiptr',
-  linkedin: 'https://www.linkedin.com/in/isaac-louis',
+  linkedin: 'https://www.linkedin.com/in/isaac-louis-ba966a379/',
   resume: '/resume.pdf', // TODO: drop resume.pdf into public/
 };
 
