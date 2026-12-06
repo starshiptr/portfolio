@@ -41,5 +41,5 @@ export const shipped = [
   { p: 'spotify-esp32', w: 'hardware Spotify controller', s: '[₹ parts] in parts' },
   { p: 'astrophel-firewall', w: 'default-deny + nightly brief', s: 'since Sep 2026' },
   { p: 'personal-dashboard', w: 'spending tracker on EC2', s: '~$12 a month on AWS' },
-  { p: 'portfolio', w: 'this site, Terraform on AWS', s: 'in progress' },
+  { p: 'portfolio', w: 'this site, Terraform on AWS', s: 'live, deploys on push' },
 ];

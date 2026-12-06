@@ -1,4 +1,4 @@
-// One entry per project. A project gets its own page at /projects/<slug> once it has `case`.
+﻿// One entry per project. A project gets its own page at /projects/<slug> once it has `case`.
 
 export type CaseStudy = {
   summary: string;
@@ -11,6 +11,7 @@ export type CaseStudy = {
   decisions: { pick: string; over: string; why: string }[];
   broke: { t: string; what: string; lesson: string }[];
   resultsIntro: string;
+  resultsHead?: string[]; // table headers, default PR / planted bug / verdict / cost
   results: { pr: string; bug: string; v: string; cost: string }[];
   caveats: string;
   next: string[];
@@ -23,7 +24,7 @@ export type Project = {
   hook: [string, string]; // [bold lead, rest of the one-line result]
   shot: string; // placeholder text, shown until `img` exists
   img?: string; // file in public/img
-  contain?: boolean; // show the whole image (portrait photos) instead of cropping
+  center?: boolean; // crop around the middle instead of the top (portrait photos)
   big?: boolean;
   repo?: string;
   case?: CaseStudy;
@@ -97,9 +98,69 @@ export const projects: Project[] = [
       ],
     },
   },
-  { slug: 'astrophel-network', img: '/img/rack.jpg', title: 'Astrophel network', tags: ['pfSense', 'AD', 'Python'], hook: ['40%', 'less hardware spend, plus a firewall brief every night'], shot: 'screenshot: the 21:00 brief email (redacted)' },
+  { slug: 'astrophel-network', img: '/img/rack.jpg', title: 'Astrophel network', tags: ['pfSense', 'AD', 'Python'], hook: ['40%', 'less hardware spend, plus a firewall brief every night'], shot: 'screenshot: the 21:00 brief email (redacted)', repo: 'https://github.com/starshiptr/Office-IT-Infrastructure' },
+  {
+    slug: 'portfolio',
+    title: 'This site',
+    img: '/img/portfolio.jpg',
+    tags: ['Terraform', 'AWS', 'GitHub Actions'],
+    hook: ['0 stored keys', 'Terraform on S3 + CloudFront, deployed over OIDC'],
+    shot: 'screenshot: this site',
+    case: {
+      summary: 'A static Astro build on a private S3 bucket behind CloudFront, with every piece of infrastructure in Terraform and a deploy that holds no AWS keys.',
+      meta: {
+        role: 'Solo: infra, CI, site',
+        built: 'Dec 2026',
+        stack: 'Terraform, AWS S3, CloudFront, ACM, IAM OIDC, Cloudflare DNS, GitHub Actions, Astro',
+        links: [{ label: 'isaaclouis.dev', href: 'https://isaaclouis.dev' }],
+      },
+      numbers: [
+        { v: '0', k: 'AWS keys stored anywhere' },
+        { v: '4', k: 'permissions on the deploy role' },
+        { v: '1–2 min', k: 'from git push to live' },
+        { v: '~$0', k: 'a month on AWS at this traffic' },
+      ],
+      shot: 'screenshot: this site',
+      problem: [
+        'A portfolio that lists cloud skills should prove them. Clicking it together in the console proves nothing and cannot be rebuilt.',
+        'So every piece is code, the bucket stays private, and the deploy pipeline holds no long-lived secret.',
+      ],
+      steps: [
+        { name: '1 · build', does: 'Astro turns the source into static HTML. No server to run or patch.', holds: 'nothing secret' },
+        { name: '2 · deploy', does: 'GitHub Actions assumes an AWS role over OIDC, syncs the build to S3 and invalidates CloudFront.', holds: 'a 1-hour token, main branch only', key: true },
+        { name: '3 · serve', does: 'CloudFront serves over HTTPS with an ACM certificate. A CloudFront Function maps /projects/ to index.html.', holds: 'the only way into the bucket' },
+      ],
+      how: 'The bucket is private. CloudFront signs every request with Origin Access Control, and the bucket policy only accepts requests whose AWS:SourceArn is this distribution, which closes the confused-deputy hole. Terraform state lives in a versioned S3 bucket with native locking, so the setup survives a dead laptop.',
+      decisions: [
+        { pick: 'S3 + CloudFront', over: 'Amplify, a VPS', why: 'Shows the pieces Amplify hides. Nothing to patch.' },
+        { pick: 'OIDC role', over: 'access keys in GitHub secrets', why: 'Nothing to leak or rotate. The trust policy matches only main of this repo.' },
+        { pick: 'Cloudflare DNS, not proxied', over: 'proxied', why: 'A second CDN in front of CloudFront breaks the certificate.' },
+        { pick: 'CloudFront Function', over: 'Lambda@Edge', why: 'A URI rewrite needs no Lambda. Cheaper and runs before the cache.' },
+        { pick: 'S3 lockfile', over: 'DynamoDB lock table', why: 'One less resource to own.' },
+      ],
+      broke: [
+        { t: 'Deploy denied by STS', what: "The trust policy used the classic repo:owner/name subject. This repo sends GitHub's immutable subject, with user and repo IDs.", lesson: 'CloudTrail shows the exact subject GitHub sent. Match that.' },
+        { t: 'Still denied after the fix', what: 'The next run failed for about two minutes.', lesson: 'IAM is eventually consistent. Wait before re-testing.' },
+        { t: 'Missing pages returned 403', what: "Without s3:ListBucket, S3 won't confirm a file doesn't exist.", lesson: 'A CloudFront custom error response maps 403 to the 404 page.' },
+      ],
+      resultsIntro: 'Final check on 6 Dec 2026:',
+      resultsHead: ['check', 'how', 'result', 'why'],
+      results: [
+        { pr: 'Pages', bug: 'curl -I /, /projects/, a case study', v: '200', cost: 'X-Cache: Hit from cloudfront' },
+        { pr: 'Missing page', bug: 'curl -I /nope', v: '404, custom page', cost: '403 mapped by CloudFront' },
+        { pr: 'HTTP', bug: 'curl -I http://isaaclouis.dev', v: '301 to https', cost: 'redirect-to-https' },
+        { pr: 'Certificate', bug: 'openssl s_client', v: 'Amazon RSA 2048, to Jun 2027', cost: 'renews itself' },
+        { pr: 'Deploy', bug: 'git push to main', v: 'Actions green', cost: 'no stored keys' },
+      ],
+      caveats: 'Static only: no forms, no backend. The AWS account runs on Free-plan credits. At portfolio traffic S3 and CloudFront cost about nothing; the domain is about $12 a year.',
+      next: [
+        'Add an AWS Budgets alarm.',
+        'Run terraform plan in CI so infra changes get reviewed in a pull request.',
+      ],
+    },
+  },
+  { slug: 'personal-dashboard', img: '/img/dashboard.jpg', big: true, title: 'Personal dashboard', tags: ['Streamlit', 'SQLite', 'EC2'], hook: ['~$12 a month', 'on EC2, my own spending tracker built from scratch'], shot: 'screenshot: the dashboard (no real figures)', repo: 'https://github.com/starshiptr/personal-dashboard' },
   { slug: 'nasa-ntrs-mcp', img: '/img/nasa-ntrs.png', title: 'NASA NTRS MCP', tags: ['MCP', 'Python'], hook: ["NASA's archive", 'searchable from inside Claude'], shot: 'screenshot: Claude answering from NTRS', repo: 'https://github.com/starshiptr/nasa-ntrs-mcp' },
-  { slug: 'personal-dashboard', img: '/img/dashboard.jpg', big: true, title: 'Personal dashboard', tags: ['Streamlit', 'SQLite', 'EC2'], hook: ['~$12 a month', 'on EC2, my own spending tracker built from scratch'], shot: 'screenshot: the dashboard (no real figures)' },
-  { slug: 'spotify-esp32', img: '/img/spotify.jpg', contain: true, title: 'Spotify ESP32 controller', tags: ['ESP32', 'C++'], hook: ['Hardware', 'Spotify controller that shows album art'], shot: 'photo: the controller showing album art' },
-  { slug: 'school-network', img: '/img/school-topology.jpg', contain: true, big: true, title: 'School network', tags: ['Proxmox', 'pfSense', 'VLANs'], hook: ['~100–150 devices', 'on Proxmox, pfSense and VLANs, then handed over'], shot: 'diagram: the VLAN layout (anonymised)' },
+  { slug: 'spotify-esp32', img: '/img/spotify.jpg', center: true, title: 'Spotify ESP32 controller', tags: ['ESP32', 'C++'], hook: ['Hardware', 'Spotify controller that shows album art'], shot: 'photo: the controller showing album art', repo: 'https://github.com/starshiptr/Spotify-Esp32-TFT-Controller' },
+  { slug: 'school-network', img: '/img/school-topology.jpg', title: 'School network', tags: ['Proxmox', 'pfSense', 'VLANs'], hook: ['~100–150 devices', 'on Proxmox, pfSense and VLANs, then handed over'], shot: 'diagram: the VLAN layout (anonymised)', repo: 'https://github.com/starshiptr/school-network-deployment' },
 ];

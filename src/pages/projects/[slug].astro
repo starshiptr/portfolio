@@ -69,7 +69,7 @@ const c = p.case as CaseStudy;
         <p class="prose">{c.resultsIntro}</p>
         <div style="overflow-x:auto">
           <table>
-            <thead><tr><th>PR</th><th>planted bug</th><th>verdict</th><th>cost</th></tr></thead>
+            <thead><tr>{(c.resultsHead ?? ['PR', 'planted bug', 'verdict', 'cost']).map((h) => <th>{h}</th>)}</tr></thead>
             <tbody>{c.results.map((r) => <tr><td class="mono">{r.pr}</td><td>{r.bug}</td><td class="muted">{r.v}</td><td class="mono faint">{r.cost}</td></tr>)}</tbody>
           </table>
         </div>
