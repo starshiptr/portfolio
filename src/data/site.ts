@@ -8,7 +8,7 @@ export const site = {
   resume: '/resume.pdf', // TODO: drop resume.pdf into public/
 };
 
-export const typedWords = ['running.', 'secure.', 'backed up.', 'documented.'];
+export const typedWords = ['secure.', 'running.', 'backed up.', 'documented.'];
 
 export const skills = [
   'AWS', 'Terraform', 'GitHub Actions', 'Linux', 'Windows Server', 'Active Directory',
@@ -20,7 +20,7 @@ export const moodPhotos = ['photo 1 of 3: my PC', 'photo 2 of 3: the desk at nig
 export const experience = [
   { when: 'Mar 2025 – now', role: 'IT Specialist', org: 'Astrophel Aerospace', what: 'Office network, pfSense firewall, Active Directory, nightly automation.' },
   { when: 'Jun 2026', role: 'Network consultant', org: 'a school (client)', what: 'Designed and deployed Proxmox, pfSense and VLANs, then handed over.' },
-  { when: '2025 – 2029', role: 'B.Tech Biotech / Comp Bio', org: 'SRM Chennai', what: 'Studying while working. DNA data storage research on the side.' },
+  { when: '2025 – 2029', role: 'B.Tech ', org: 'Chennai', what: 'Studying while working. DNA data storage research on the side.' },
 ];
 
 // Astrophel numbers on the currently-at tile. 40% is the resume figure (workstations -> RDS).

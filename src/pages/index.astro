@@ -71,7 +71,8 @@ const loop = [...shipped, ...shipped]; // doubled so the marquee wraps seamlessl
             <span class="mono faint" style="font-size:13px;padding-top:4px;min-width:8.5em">{e.when}</span>
             <div style="display:flex;flex-direction:column;gap:4px">
               <span style="font-weight:600;font-size:19px;letter-spacing:-.01em">{e.role}</span>
-              <span class="muted" style="font-size:15px">{e.org}</span>
+              <span style="font-size:15px;color:var(--ink-2)">{e.org}</span>
+              <span class="muted" style="font-size:14px">{e.what}</span>
             </div>
           </div>
         ))}
