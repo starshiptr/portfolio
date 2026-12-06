@@ -19,7 +19,8 @@ export type CaseStudy = {
 export type Project = {
   slug: string;
   title: string;
-  tags: string;
+  tags: string[];
+  hook: [string, string]; // [bold lead, rest of the one-line result]
   shot: string; // placeholder text until a real screenshot exists
   big?: boolean;
   repo?: string;
@@ -30,7 +31,7 @@ export const projects: Project[] = [
   {
     slug: 'redteam-action',
     title: 'Red-team PR Action',
-    tags: 'GitHub Actions · pytest · Claude API',
+    tags: ['GitHub Actions', 'pytest', 'Claude API'], hook: ['8/8', 'planted bugs caught, 0 false alarms, ~2¢ a PR'],
     shot: 'screenshot: a PR comment with a confirmed finding',
     big: true,
     repo: 'https://github.com/starshiptr/redteam-action',
@@ -93,9 +94,9 @@ export const projects: Project[] = [
       ],
     },
   },
-  { slug: 'astrophel-network', title: 'Astrophel network', tags: 'pfSense · AD · Python', shot: 'screenshot: the 21:00 brief email (redacted)' },
-  { slug: 'nasa-ntrs-mcp', title: 'NASA NTRS MCP', tags: 'MCP · Python', shot: 'screenshot: Claude answering from NTRS', repo: 'https://github.com/starshiptr/nasa-ntrs-mcp' },
-  { slug: 'personal-dashboard', title: 'Personal dashboard', tags: 'Streamlit · SQLite · EC2 · [$ /mo]', shot: 'screenshot: the dashboard (no real figures)' },
-  { slug: 'spotify-esp32', title: 'Spotify ESP32 controller', tags: 'ESP32 · C++ · [₹ parts]', shot: 'photo: the controller showing album art' },
-  { slug: 'school-network', title: 'School network', tags: 'Proxmox · pfSense · ~100–150 devices', shot: 'diagram: the VLAN layout (anonymised)' },
+  { slug: 'astrophel-network', title: 'Astrophel network', tags: ['pfSense', 'AD', 'Python'], hook: ['~40%', 'less hardware spend, plus a firewall brief every night'], shot: 'screenshot: the 21:00 brief email (redacted)' },
+  { slug: 'nasa-ntrs-mcp', title: 'NASA NTRS MCP', tags: ['MCP', 'Python'], hook: ["NASA's archive", 'searchable from inside Claude'], shot: 'screenshot: Claude answering from NTRS', repo: 'https://github.com/starshiptr/nasa-ntrs-mcp' },
+  { slug: 'personal-dashboard', title: 'Personal dashboard', tags: ['Streamlit', 'SQLite', 'EC2'], hook: ['Live on EC2,', 'my own spending tracker, built from scratch'], shot: 'screenshot: the dashboard (no real figures)' },
+  { slug: 'spotify-esp32', title: 'Spotify ESP32 controller', tags: ['ESP32', 'C++'], hook: ['Hardware', 'Spotify controller that shows album art'], shot: 'photo: the controller showing album art' },
+  { slug: 'school-network', title: 'School network', tags: ['Proxmox', 'pfSense', 'VLANs'], hook: ['~100–150 devices', 'on Proxmox, pfSense and VLANs, then handed over'], shot: 'diagram: the VLAN layout (anonymised)' },
 ];
