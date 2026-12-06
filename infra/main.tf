@@ -215,7 +215,8 @@ data "aws_iam_policy_document" "deploy_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:starshiptr/portfolio:ref:refs/heads/main"]
+      # GitHub's immutable subject: owner@user-id/repo@repo-id. A renamed or re-created repo can't match.
+      values = ["repo:starshiptr@63731289/portfolio@1485537130:ref:refs/heads/main"]
     }
   }
 }
