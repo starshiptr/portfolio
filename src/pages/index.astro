@@ -36,13 +36,18 @@ const loop = [...shipped, ...shipped]; // doubled so the marquee wraps seamlessl
     </section>
 
     <section class="tile t-mood">
-      <p class="name">{site.name.toLowerCase()}</p>
-      <p class="muted" style="margin:6px 0 14px">Break it, fix it, write it down.</p>
-      <div class="slides" data-slides>
-        {moodPhotos.map((p, i) => <div class={`ph ${i === 0 ? 'on' : ''}`}>{p}</div>)}
-        <div class="dots">{moodPhotos.map((_, i) => <span class={i === 0 ? 'on' : ''}></span>)}</div>
+      <span class="lbl">~/moodboard</span>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch;margin-top:18px;flex-grow:1">
+        <div style="flex:1 1 300px;display:flex;flex-direction:column;justify-content:space-between;gap:16px">
+          <p class="name">isaac<br />louis</p>
+          <p style="font-size:21px;line-height:1.3">Break it, fix it,<br />write it down.</p>
+        </div>
+        <div class="slides" data-slides>
+          {moodPhotos.map((p, i) => <div class={`ph ${i === 0 ? 'on' : ''}`}>{p}</div>)}
+          <div class="dots">{moodPhotos.map((_, i) => <span class={i === 0 ? 'on' : ''}></span>)}</div>
+        </div>
       </div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:14px">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #2c2c2e">
         {skills.map((s) => <span class="pill">{s}</span>)}
       </div>
     </section>
@@ -51,12 +56,12 @@ const loop = [...shipped, ...shipped]; // doubled so the marquee wraps seamlessl
       <span class="lbl">~/contact</span>
       <div style="flex-grow:1"></div>
       <div class="rows">
-        {site.email && <button data-copy={site.email}><span class="grow faint" style="font-size:13px">E-mail</span><span data-copy-label>Copy address</span></button>}
+        <button data-copy={site.email}><span class="grow faint" style="font-size:13px">E-mail</span><span data-copy-label>Copy address</span></button>
         <a href={site.resume}><span class="grow faint" style="font-size:13px">Resume</span><span>PDF ↓</span></a>
       </div>
       <div style="display:flex;justify-content:center;gap:22px">
         <a class="ic" href={site.github} aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
-        {site.linkedin && <a class="ic" href={site.linkedin} aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/></svg></a>}
+        <a class="ic" href={site.linkedin || "#"} aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/></svg></a>
       </div>
     </section>
 
@@ -133,6 +138,7 @@ const loop = [...shipped, ...shipped]; // doubled so the marquee wraps seamlessl
   // copy email
   document.querySelector<HTMLElement>('[data-copy]')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget as HTMLElement;
+    if (!btn.dataset.copy) return; // ponytail: no email set yet (site.ts TODO)
     await navigator.clipboard.writeText(btn.dataset.copy!);
     const label = btn.querySelector('[data-copy-label]');
     if (label) { label.textContent = 'Copied ✓'; setTimeout(() => (label.textContent = 'Copy address'), 1500); }

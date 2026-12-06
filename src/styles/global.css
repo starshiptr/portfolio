@@ -54,7 +54,7 @@ p { margin: 0; }
 .dots { position: absolute; right: 12px; bottom: 10px; display: flex; gap: 6px; }
 .dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: .3; transition: opacity .9s; }
 .dots span.on { opacity: 1; }
-.rows > * { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-top: 1px solid var(--line); font-size: 15px; transition: padding .2s ease-out; }
+.rows > * { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-top: 1px solid var(--line); font-size: 15px; transition: padding .2s ease-out; }
 .rows > :last-child { border-bottom: 1px solid var(--line); }
 .rows > :hover { padding-left: 10px; }
 .contact .ic { all: unset; cursor: pointer; }
@@ -63,7 +63,7 @@ p { margin: 0; }
 .marquee { flex-grow: 1; display: flex; align-items: center; overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee > div { display: flex; width: max-content; animation: mq 40s linear infinite; }
-.marquee .item { display: flex; flex-direction: column; gap: 4px; padding: 14px 28px; border-left: 1px solid #222224; width: 260px; }
+.marquee .item { flex: none; display: flex; flex-direction: column; gap: 4px; padding: 14px 28px; border-left: 1px solid #222224; width: 260px; }
 
 /* projects */
 .work { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -96,7 +96,7 @@ td { padding: 9px 14px; border-top: 1px solid var(--line); }
 .switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
 .switch .thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: #3a3a3c; transition: transform .35s var(--ease); }
 .switch.right .thumb { transform: translateX(100%); }
-.switch a { position: relative; z-index: 1; text-decoration: none; text-align: center; font-weight: 500; font-size: 15px; padding: 11px 26px; border-radius: 999px; color: var(--faint); transition: color .3s; }
+.switch a { position: relative; z-index: 1; white-space: nowrap; min-width: max-content; text-decoration: none; text-align: center; font-weight: 500; font-size: 15px; padding: 11px 26px; border-radius: 999px; color: var(--faint); transition: color .3s; }
 .switch a[aria-current] { color: var(--accent); }
 .icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
 
