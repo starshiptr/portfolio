@@ -10,10 +10,7 @@ export const site = {
 
 export const typedWords = ['running.', 'secure.', 'backed up.', 'documented.'];
 
-export const skills = [
-  'pfSense', 'Active Directory', 'Proxmox', 'Tailscale', 'Linux', 'AWS', 'Terraform',
-  'GitHub Actions', 'Python', 'Claude API', 'MCP servers', 'AI agents', 'Agentic workflows', 'ESP32',
-];
+export const skills = ['AWS', 'Terraform', 'Linux', 'pfSense', 'Python', 'AI agents'];
 
 export const moodPhotos = ['photo 1 of 3: my PC', 'photo 2 of 3: the desk at night', 'photo 3 of 3: the rack at work'];
 
@@ -23,12 +20,10 @@ export const experience = [
   { when: '2025 – 2029', role: 'B.Tech Biotech / Comp Bio', org: 'SRM Chennai', what: 'Studying while working. DNA data storage research on the side.' },
 ];
 
-export const inProduction = [
-  { k: 'Firewall default-deny', v: 'since Sep 2026' },
-  { k: 'Firewall brief', v: 'nightly 21:00' },
-  { k: 'AD / RDS accounts', v: '~13 users' },
-  { k: 'Voice-note → brief', v: 'nightly' },
-  { k: 'Company site hosting', v: '$7 → $0/mo' },
+// Astrophel numbers on the currently-at tile. 40% is the resume figure (workstations -> RDS).
+export const atWork = [
+  { v: '~40%', k: 'less hardware spend, workstations moved onto RDS' },
+  { v: '21:00', k: 'firewall brief, every night' },
 ];
 
 export const shipped = [

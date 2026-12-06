@@ -35,13 +35,13 @@ p { margin: 0; }
 
 /* bento */
 .bento { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(250px, auto); gap: 12px;
-  grid-template-areas: "intro intro me me cur" "mood mood mood contact prod" "mood mood mood exp exp" "ship ship ship exp exp"; }
+  grid-template-areas: "intro intro me me cur" "mood mood mood contact cur" "mood mood mood exp exp" "ship ship ship exp exp"; }
 .t-intro { grid-area: intro; display: flex; flex-direction: column; gap: 12px; }
 .t-me { grid-area: me; padding: 0; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
-.t-cur { grid-area: cur; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+.t-cur { grid-area: cur; display: flex; flex-direction: column; gap: 14px; }
+.stat { font-size: clamp(40px, 3.6vw, 58px); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
 .t-mood { grid-area: mood; display: flex; flex-direction: column; }
 .t-contact { grid-area: contact; background: var(--tile-2); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-.t-prod { grid-area: prod; display: flex; flex-direction: column; gap: 10px; }
 .t-exp { grid-area: exp; display: flex; flex-direction: column; gap: 16px; padding: 18px 22px; }
 .t-ship { grid-area: ship; background: var(--tile-2); padding: 18px 0; display: flex; flex-direction: column; gap: 14px; overflow: hidden; }
 
@@ -54,10 +54,11 @@ p { margin: 0; }
 .dots { position: absolute; right: 12px; bottom: 10px; display: flex; gap: 6px; }
 .dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: .3; transition: opacity .9s; }
 .dots span.on { opacity: 1; }
-.contact a, .contact button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-top: 1px solid var(--line); font-size: 15px; transition: padding .2s ease-out; }
-.contact a:last-child { border-bottom: 1px solid var(--line); }
-.contact a:hover, .contact button:hover { padding-left: 10px; }
-.contact svg { width: 18px; height: 18px; flex: none; stroke: var(--accent); }
+.rows > * { all: unset; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-top: 1px solid var(--line); font-size: 15px; transition: padding .2s ease-out; }
+.rows > :last-child { border-bottom: 1px solid var(--line); }
+.rows > :hover { padding-left: 10px; }
+.contact .ic { all: unset; cursor: pointer; }
+.contact svg { width: 24px; height: 24px; display: block; stroke: var(--accent); }
 .contact .grow { flex-grow: 1; }
 .marquee { flex-grow: 1; display: flex; align-items: center; overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
@@ -110,7 +111,6 @@ td { padding: 9px 14px; border-top: 1px solid var(--line); }
 .bento > :nth-child(5), .work > :nth-child(5) { animation-delay: .2s; }
 .bento > :nth-child(6), .work > :nth-child(6) { animation-delay: .25s; }
 .bento > :nth-child(7) { animation-delay: .3s; }
-.bento > :nth-child(8) { animation-delay: .35s; }
 @media (hover: none) { .cta { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -120,7 +120,7 @@ td { padding: 9px 14px; border-top: 1px solid var(--line); }
 /* layouts */
 @media (max-width: 1240px) {
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas: "intro intro" "me me" "mood mood" "mood mood" "contact cur" "exp exp" "prod prod" "ship ship"; }
+    grid-template-areas: "intro intro" "me me" "mood mood" "mood mood" "contact cur" "exp exp" "ship ship"; }
   .work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
@@ -128,7 +128,7 @@ td { padding: 9px 14px; border-top: 1px solid var(--line); }
 }
 @media (max-width: 600px) {
   .bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto;
-    grid-template-areas: "intro" "me" "mood" "cur" "contact" "exp" "prod" "ship"; }
+    grid-template-areas: "intro" "me" "mood" "cur" "contact" "exp" "ship"; }
   .bento > * { min-height: 240px; }
   .work { grid-template-columns: minmax(0, 1fr); }
   .work .big { grid-column: auto; }
