@@ -97,7 +97,7 @@ td { padding: 9px 14px; border-top: 1px solid var(--line); }
 .switch .thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: #3a3a3c; transition: transform .35s var(--ease); }
 .switch.right .thumb { transform: translateX(100%); }
 .switch a { position: relative; z-index: 1; text-decoration: none; text-align: center; font-weight: 500; font-size: 15px; padding: 11px 26px; border-radius: 999px; color: var(--faint); transition: color .3s; }
-.switch a[aria-current] { color: var(--ink); }
+.switch a[aria-current] { color: var(--accent); }
 .icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
 
 /* motion */
