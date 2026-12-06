@@ -111,8 +111,12 @@ td { padding: 9px 14px; border-top: 1px solid var(--line); }
 .switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
 .switch .thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: #3a3a3c; transition: transform .35s var(--ease); }
 .switch.right .thumb { transform: translateX(100%); }
-.switch a { position: relative; z-index: 1; white-space: nowrap; min-width: max-content; text-decoration: none; text-align: center; font-weight: 500; font-size: 15px; padding: 11px 26px; border-radius: 999px; color: var(--faint); transition: color .3s; }
+.switch a { position: relative; z-index: 1; white-space: nowrap; min-width: max-content; text-decoration: none; text-align: center; font-weight: 500; font-size: 15px; padding: 11px 26px; border-radius: 999px; color: var(--ink-2); transition: color .3s, background .3s; }
 .switch a[aria-current] { color: var(--accent); }
+/* ponytail: inactive tab read as disabled (feedback 12-07); brighter text, hover, one-time accent nudge */
+.switch a:not([aria-current]) { animation: nudge 1.4s ease-in-out 1s 2; }
+.switch a:not([aria-current]):hover { color: #fff; background: rgba(255, 255, 255, .07); }
+@keyframes nudge { 50% { color: var(--accent); background: rgba(242, 139, 130, .12); } }
 .icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
 
 /* motion */
