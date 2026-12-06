@@ -18,7 +18,7 @@ export const skills = [
 export const moodPhotos = ['photo 1 of 3: my PC', 'photo 2 of 3: the desk at night', 'photo 3 of 3: the rack at work'];
 
 export const experience = [
-  { when: 'Mar 2025 – now', role: 'IT Specialist', org: 'Astrophel Aerospace', what: 'Office network, pfSense firewall, Active Directory, nightly automation.' },
+  { when: 'Mar 2025 – now', role: 'IT Specialist', org: 'Astrophel Aerospace', what: 'Office network, pfSense firewall, Active Directory, nightly automation and an AI voice-note brief pipeline.' },
   { when: 'Jun 2026', role: 'Network consultant', org: 'a school (client)', what: 'Designed and deployed Proxmox, pfSense and VLANs, then handed over.' },
   { when: '2025 – 2029', role: 'B.Tech ', org: 'Chennai', what: 'Studying while working. DNA data storage research on the side.' },
 ];
@@ -26,7 +26,7 @@ export const experience = [
 // Astrophel numbers on the currently-at tile. 40% is the resume figure (workstations -> RDS).
 export const atWork = [
   { v: '6', k: 'projects shipped for Astrophel' },
-  { v: '~40%', k: 'less hardware spend, workstations moved onto RDS' },
+  { v: '40%', k: 'less hardware spend, workstations moved onto RDS' },
   { v: '21:00', k: 'firewall brief, every night' },
 ];
 
