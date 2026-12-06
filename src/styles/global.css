@@ -53,8 +53,10 @@ p { margin: 0; }
 .caret { color: var(--faint); font-weight: 400; animation: blink 1s step-end infinite; }
 .name { font-family: 'Bagel Fat One', cursive; font-size: clamp(64px, 8.5vw, 140px); line-height: .9; color: #bdbab6; letter-spacing: -.01em; }
 .slides { position: relative; flex: 1 1 260px; min-height: 240px; border-radius: 12px; background: var(--tile-2); }
-.slides .ph { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
-.slides .ph.on { opacity: 1; }
+.slides .sl { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; opacity: 0; transition: opacity .9s ease; }
+.slides .sl.on { opacity: 1; }
+.me-photo { position: relative; background: #18181a; border-right: 1px solid var(--line); min-height: 230px; overflow: hidden; }
+.me-photo img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 94%; width: auto; max-width: none; }
 .dots { position: absolute; right: 12px; bottom: 10px; display: flex; gap: 6px; }
 .dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); opacity: .3; transition: opacity .9s; }
 .dots span.on { opacity: 1; }
@@ -75,7 +77,9 @@ p { margin: 0; }
 .work .big { grid-column: span 2; }
 .shot { height: 330px; border-radius: 18px; background: #18181a; border: 1px solid var(--line); position: relative; overflow: hidden; }
 .shot .ph { position: absolute; inset: 12px; transition: transform .5s var(--ease); }
-.wk:hover .shot .ph { transform: scale(1.025); }
+.shot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s var(--ease); }
+.shot-img.contain { object-fit: contain; object-position: center; padding: 12px; }
+.wk:hover .shot .ph, .wk:hover .shot-img { transform: scale(1.025); }
 .cta { position: absolute; left: 16px; bottom: 16px; display: flex; gap: 8px; opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s; }
 .wk:hover .cta, .wk:focus-within .cta { opacity: 1; transform: none; }
 .btn { background: var(--ink); color: #121212; text-decoration: none; padding: 9px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; }

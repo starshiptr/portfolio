@@ -21,7 +21,9 @@ export type Project = {
   title: string;
   tags: string[];
   hook: [string, string]; // [bold lead, rest of the one-line result]
-  shot: string; // placeholder text until a real screenshot exists
+  shot: string; // placeholder text, shown until `img` exists
+  img?: string; // file in public/img
+  contain?: boolean; // show the whole image (portrait photos) instead of cropping
   big?: boolean;
   repo?: string;
   case?: CaseStudy;
@@ -33,6 +35,7 @@ export const projects: Project[] = [
     title: 'Red-team PR Action',
     tags: ['GitHub Actions', 'pytest', 'Claude API'], hook: ['8/8', 'planted bugs caught, 0 false alarms, ~2¢ a PR'],
     shot: 'screenshot: a PR comment with a confirmed finding',
+    img: '/img/redteam.png',
     big: true,
     repo: 'https://github.com/starshiptr/redteam-action',
     case: {
@@ -94,9 +97,9 @@ export const projects: Project[] = [
       ],
     },
   },
-  { slug: 'astrophel-network', title: 'Astrophel network', tags: ['pfSense', 'AD', 'Python'], hook: ['40%', 'less hardware spend, plus a firewall brief every night'], shot: 'screenshot: the 21:00 brief email (redacted)' },
+  { slug: 'astrophel-network', img: '/img/rack.jpg', title: 'Astrophel network', tags: ['pfSense', 'AD', 'Python'], hook: ['40%', 'less hardware spend, plus a firewall brief every night'], shot: 'screenshot: the 21:00 brief email (redacted)' },
   { slug: 'nasa-ntrs-mcp', title: 'NASA NTRS MCP', tags: ['MCP', 'Python'], hook: ["NASA's archive", 'searchable from inside Claude'], shot: 'screenshot: Claude answering from NTRS', repo: 'https://github.com/starshiptr/nasa-ntrs-mcp' },
-  { slug: 'personal-dashboard', big: true, title: 'Personal dashboard', tags: ['Streamlit', 'SQLite', 'EC2'], hook: ['~$12 a month', 'on EC2, my own spending tracker built from scratch'], shot: 'screenshot: the dashboard (no real figures)' },
-  { slug: 'spotify-esp32', big: true, title: 'Spotify ESP32 controller', tags: ['ESP32', 'C++'], hook: ['Hardware', 'Spotify controller that shows album art'], shot: 'photo: the controller showing album art' },
-  { slug: 'school-network', title: 'School network', tags: ['Proxmox', 'pfSense', 'VLANs'], hook: ['~100–150 devices', 'on Proxmox, pfSense and VLANs, then handed over'], shot: 'diagram: the VLAN layout (anonymised)' },
+  { slug: 'personal-dashboard', img: '/img/dashboard.jpg', big: true, title: 'Personal dashboard', tags: ['Streamlit', 'SQLite', 'EC2'], hook: ['~$12 a month', 'on EC2, my own spending tracker built from scratch'], shot: 'screenshot: the dashboard (no real figures)' },
+  { slug: 'spotify-esp32', img: '/img/spotify.jpg', contain: true, title: 'Spotify ESP32 controller', tags: ['ESP32', 'C++'], hook: ['Hardware', 'Spotify controller that shows album art'], shot: 'photo: the controller showing album art' },
+  { slug: 'school-network', big: true, title: 'School network', tags: ['Proxmox', 'pfSense', 'VLANs'], hook: ['~100–150 devices', 'on Proxmox, pfSense and VLANs, then handed over'], shot: 'diagram: the VLAN layout (anonymised)' },
 ];

@@ -13,7 +13,7 @@ const loop = [...shipped, ...shipped]; // doubled so the marquee wraps seamlessl
     </section>
 
     <section class="tile t-me">
-      <div class="ph" style="border-radius:0;border:0;border-right:1px dashed #333336">photo: me</div>
+      <div class="me-photo"><img src="/img/me.png" alt="Isaac Louis" width="730" height="900" /></div>
       <div style="padding:18px;display:flex;flex-direction:column;justify-content:center;gap:10px">
         <p style="font-size:22px;font-weight:600;line-height:1.15;letter-spacing:-.02em">From Chennai, India.</p>
         <p style="color:var(--ink-2)">Looking for DevOps, cloud, AI and infrastructure internships.</p>
@@ -41,7 +41,9 @@ const loop = [...shipped, ...shipped]; // doubled so the marquee wraps seamlessl
           <p style="font-size:21px;line-height:1.3">Break it, fix it,<br />write it down.</p>
         </div>
         <div class="slides" data-slides>
-          {moodPhotos.map((p, i) => <div class={`ph ${i === 0 ? 'on' : ''}`}>{p}</div>)}
+          {moodPhotos.map((p, i) => p.video
+            ? <video class={`sl ${i === 0 ? 'on' : ''}`} src={p.src} poster={p.poster} aria-label={p.alt} autoplay muted loop playsinline preload="metadata"></video>
+            : <img class={`sl ${i === 0 ? 'on' : ''}`} src={p.src} alt={p.alt} loading="lazy" />)}
           <div class="dots">{moodPhotos.map((_, i) => <span class={i === 0 ? 'on' : ''}></span>)}</div>
         </div>
       </div>
@@ -122,9 +124,10 @@ const loop = [...shipped, ...shipped]; // doubled so the marquee wraps seamlessl
   }
 
   // photo crossfade every 4s
+  if (still) document.querySelectorAll('video').forEach((v) => v.pause());
   const slides = document.querySelector('[data-slides]');
   if (slides && !still) {
-    const pics = slides.querySelectorAll('.ph'), dots = slides.querySelectorAll('.dots span');
+    const pics = slides.querySelectorAll('.sl'), dots = slides.querySelectorAll('.dots span');
     let i = 0;
     setInterval(() => {
       pics[i].classList.remove('on'); dots[i].classList.remove('on');

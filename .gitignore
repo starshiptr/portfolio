@@ -6,3 +6,6 @@ dist/
 *.tfstate
 *.tfstate.*
 .terraform/
+
+# raw photo drops (processed copies go to public/img)
+photos-raw/

@@ -15,7 +15,12 @@ export const skills = [
   'pfSense', 'Proxmox', 'VLANs', 'Tailscale', 'Cloudflare', 'Python', 'MCP servers', 'AI agents',
 ];
 
-export const moodPhotos = ['photo 1 of 3: my PC', 'photo 2 of 3: the desk at night', 'photo 3 of 3: the rack at work'];
+// Moodboard slides (files in public/img). `video` slides loop muted.
+export const moodPhotos = [
+  { src: '/img/pc-loop.mp4', poster: '/img/pc-loop-poster.jpg', alt: 'My PC build, red lighting', video: true },
+  { src: '/img/rack.jpg', alt: 'The network rack I built at Astrophel' },
+  { src: '/img/spotify.jpg', alt: 'My ESP32 Spotify controller showing album art' },
+];
 
 export const experience = [
   { when: 'Mar 2025 – now', role: 'IT Specialist', org: 'Astrophel Aerospace', what: 'Office network, pfSense firewall, Active Directory, nightly automation and an AI voice-note brief pipeline.' },
