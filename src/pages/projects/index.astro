@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects';
+---
+<Base title="Projects · Isaac Louis" tab="proj">
+  <h1 class="h1">Projects</h1>
+  <div class="work">
+    {projects.map((p) => (
+      <article class={`wk ${p.big ? 'big' : ''}`}>
+        <div class="shot">
+          <div class="ph">{p.shot}</div>
+          <div class="cta">
+            {p.case ? <a class="btn" href={`/projects/${p.slug}/`}>View project</a> : <span class="btn off">Case study soon</span>}
+            {p.repo && <a class="btn off" href={p.repo}>Repo</a>}
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 4px">
+          <h2 style="margin:0;font-size:18px;font-weight:600">{p.title}</h2>
+          <span class="mono faint" style="font-size:12px;text-align:right">{p.tags}</span>
+        </div>
+      </article>
+    ))}
+  </div>
+</Base>

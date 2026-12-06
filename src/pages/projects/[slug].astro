@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import { projects, type Project, type CaseStudy } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.filter((p) => p.case).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Project };
+const c = p.case as CaseStudy;
+---
+<Base title={`${p.title} · Isaac Louis`} description={c.summary} tab="proj">
+  <article class="case">
+    <header style="display:flex;flex-direction:column;gap:18px">
+      <a href="/projects/" class="mono faint" style="font-size:13px;text-decoration:none">← all projects</a>
+      <h1 class="h1" style="margin:0">{p.title}</h1>
+      <p style="font-size:21px;max-width:34em;color:var(--ink-2)">{c.summary}</p>
+      <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+        <div><p class="mono faint" style="font-size:12px">role</p><p>{c.meta.role}</p></div>
+        <div><p class="mono faint" style="font-size:12px">built</p><p>{c.meta.built}</p></div>
+        <div><p class="mono faint" style="font-size:12px">stack</p><p>{c.meta.stack}</p></div>
+        <div><p class="mono faint" style="font-size:12px">links</p><p>{c.meta.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}</p></div>
+      </div>
+    </header>
+
+    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+      {c.numbers.map((n) => <div class="card"><p style="font-size:36px;font-weight:600;letter-spacing:-.03em">{n.v}</p><p class="muted">{n.k}</p></div>)}
+    </div>
+
+    <div class="shot"><div class="ph">{c.shot}</div></div>
+
+    <section class="csec"><h2>The problem</h2><div class="prose">{c.problem.map((t) => <p>{t}</p>)}</div></section>
+
+    <section class="csec">
+      <h2>How it works</h2>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="cards steps" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+          {c.steps.map((s) => (
+            <div class="card" style={s.key ? 'border-color:#4a3432' : ''}>
+              <p class="mono" style="font-size:13px">{s.name}</p>
+              <p class="muted">{s.does}</p>
+              <p class="foot mono faint" style="font-size:12px">holds: <span class={s.key ? 'accent' : ''}>{s.holds}</span></p>
+            </div>
+          ))}
+        </div>
+        <p class="prose">{c.how}</p>
+      </div>
+    </section>
+
+    <section class="csec">
+      <h2>Decisions</h2>
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>picked</th><th>over</th><th>why</th></tr></thead>
+          <tbody>{c.decisions.map((d) => <tr><td>{d.pick}</td><td class="faint">{d.over}</td><td class="muted">{d.why}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="csec">
+      <h2>What broke</h2>
+      <div class="cards">
+        {c.broke.map((b) => <div class="card"><p style="font-weight:600">{b.t}</p><p class="muted">{b.what}</p><p class="foot">{b.lesson}</p></div>)}
+      </div>
+    </section>
+
+    <section class="csec">
+      <h2>Results</h2>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <p class="prose">{c.resultsIntro}</p>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>PR</th><th>planted bug</th><th>verdict</th><th>cost</th></tr></thead>
+            <tbody>{c.results.map((r) => <tr><td class="mono">{r.pr}</td><td>{r.bug}</td><td class="muted">{r.v}</td><td class="mono faint">{r.cost}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="faint" style="font-size:14px">{c.caveats}</p>
+      </div>
+    </section>
+
+    <section class="csec">
+      <h2>Next</h2>
+      <ul class="prose" style="margin:0;padding-left:18px">{c.next.map((n) => <li>{n}</li>)}</ul>
+    </section>
+  </article>
+</Base>
