@@ -148,5 +148,6 @@ td { padding: 9px 14px; border-top: 1px solid var(--line); }
   .bento > * { min-height: 240px; }
   .work { grid-template-columns: minmax(0, 1fr); }
   .work .big { grid-column: auto; }
+  .marquee > div { animation-duration: 16s; } /* phone: 40s felt sluggish on a narrow screen */
   .switch a { padding: 11px 16px; }
 }
