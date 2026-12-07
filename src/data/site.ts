@@ -17,7 +17,6 @@ export const skills = [
 
 // Moodboard slides (files in public/img). `video` slides loop muted.
 export const moodPhotos = [
-  { src: '/img/pc-loop.mp4', poster: '/img/pc-loop-poster.jpg', alt: 'My PC build, red lighting', video: true },
   { src: '/img/rack.jpg', alt: 'The network rack I built at Astrophel' },
   { src: '/img/pc.jpg', alt: 'My PC build' },
 ];
