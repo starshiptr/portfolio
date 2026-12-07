@@ -108,6 +108,7 @@ export const projects: Project[] = [
     tags: ['Terraform', 'AWS', 'GitHub Actions'],
     hook: ['0 stored keys', 'Terraform on S3 + CloudFront, deployed over OIDC'],
     shot: 'screenshot: this site',
+    repo: 'https://github.com/starshiptr/portfolio',
     case: {
       summary: 'A static Astro build on a private S3 bucket behind CloudFront, with every piece of infrastructure in Terraform and a deploy that holds no AWS keys.',
       meta: {
