@@ -38,7 +38,7 @@ export const atWork = [
 export const shipped = [
   { p: 'redteam-action', w: 'PR reviewer that proves its bugs', s: 'v1.0 · GitHub Action' },
   { p: 'nasa-ntrs-mcp', w: "NASA's archive inside Claude", s: 'public repo' },
-  { p: 'spotify-esp32', w: 'hardware Spotify controller', s: '[₹ parts] in parts' },
+  { p: 'spotify-esp32', w: 'hardware Spotify controller' },
   { p: 'astrophel-firewall', w: 'default-deny + nightly brief', s: 'since Sep 2026' },
   { p: 'personal-dashboard', w: 'spending tracker on EC2', s: '~$12 a month on AWS' },
   { p: 'portfolio', w: 'this site, Terraform on AWS', s: 'live, deploys on push' },

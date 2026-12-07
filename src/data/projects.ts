@@ -99,7 +99,7 @@ export const projects: Project[] = [
       ],
     },
   },
-  { slug: 'astrophel-network', big: true, img: '/img/rack.jpg', title: 'Astrophel network', tags: ['pfSense', 'AD', 'Python'], hook: ['40%', 'less hardware spend, plus a firewall brief every night'], shot: 'screenshot: the 21:00 brief email (redacted)', repo: 'https://github.com/starshiptr/Office-IT-Infrastructure' },
+  { slug: 'astrophel-network', big: true, img: '/img/rack.jpg', title: 'Astrophel network', tags: ['pfSense', 'AD', 'Python'], hook: ['40%', 'less hardware spend'], shot: 'screenshot: the 21:00 brief email (redacted)', repo: 'https://github.com/starshiptr/Office-IT-Infrastructure' },
   {
     slug: 'portfolio',
     title: 'This site',
