@@ -7,13 +7,15 @@
   --ink-2: #c9c6c2;
   --muted: #a3a3a3;
   --faint: #8a8a8e;
-  --accent: #f28b82;
-  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --accent: #e12233;
+  --accent-fill: #991420; /* behind white text */
+  --sans: Arial, Helvetica, sans-serif;
+  --mono: Consolas, Menlo, 'DejaVu Sans Mono', monospace;
   --ease: cubic-bezier(.2, .8, .2, 1);
   color-scheme: dark;
 }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 'Schibsted Grotesk', system-ui, sans-serif; overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); overflow-x: clip; }
 main { padding: 16px max(1.5vw, 12px) 110px; }
 a { color: var(--ink); }
 a:hover { color: #fff; }
@@ -109,14 +111,14 @@ td { padding: 9px 14px; border-top: 1px solid var(--line); }
 .nav { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; gap: 10px; z-index: 20; }
 .glass { display: flex; gap: 4px; padding: 5px; border-radius: 999px; background: rgba(30, 30, 32, .75); backdrop-filter: blur(14px); border: 1px solid #3a3a3c; }
 .switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
-.switch .thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: #3a3a3c; transition: transform .35s var(--ease); }
+.switch .thumb { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: var(--accent-fill); transition: transform .35s var(--ease); }
 .switch.right .thumb { transform: translateX(100%); }
 .switch a { position: relative; z-index: 1; white-space: nowrap; min-width: max-content; text-decoration: none; text-align: center; font-weight: 500; font-size: 15px; padding: 11px 26px; border-radius: 999px; color: var(--ink-2); transition: color .3s, background .3s; }
-.switch a[aria-current] { color: var(--accent); }
+.switch a[aria-current] { color: #fff; }
 /* ponytail: inactive tab read as disabled (feedback 12-07); brighter text, hover, one-time accent nudge */
 .switch a:not([aria-current]) { animation: nudge 1.4s ease-in-out 1s 2; }
 .switch a:not([aria-current]):hover { color: #fff; background: rgba(255, 255, 255, .07); }
-@keyframes nudge { 50% { color: var(--accent); background: rgba(242, 139, 130, .12); } }
+@keyframes nudge { 50% { color: #fff; background: rgba(225, 34, 51, .3); } }
 .icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
 
 /* motion */

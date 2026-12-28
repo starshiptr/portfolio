@@ -22,9 +22,9 @@ export const moodPhotos = [
 ];
 
 export const experience = [
-  { when: 'Mar 2025 – now', role: 'Infrastructure Engineer', org: 'Astrophel Aerospace', what: 'Office network, pfSense firewall, Active Directory, nightly automation and an AI voice-note brief pipeline.' },
+  { when: 'Mar 2025 to now', role: 'Infrastructure Engineer', org: 'Astrophel Aerospace', what: 'Office network, pfSense firewall, Active Directory, nightly automation and an AI voice-note brief pipeline.' },
   { when: 'Jun 2026', role: 'Network consultant', org: 'a school (client)', what: 'Designed and deployed Proxmox, pfSense and VLANs, then handed over.' },
-  { when: '2025 – 2029', role: 'B.Tech', org: 'Chennai', what: 'Studying while working. DNA data storage research on the side.' },
+  { when: '2025 to 2029', role: 'B.Tech', org: 'Chennai', what: 'Studying while working. DNA data storage research on the side.' },
 ];
 
 // Astrophel numbers on the currently-at tile. 40% is the resume figure (workstations -> RDS).
@@ -35,7 +35,8 @@ export const atWork = [
 ];
 
 export const shipped = [
-  { p: 'redteam-action', w: 'PR reviewer that proves its bugs', s: 'v1.0 · GitHub Action' },
+  { p: 'redteam-action', w: 'PR reviewer that proves its bugs', s: 'v1.0, GitHub Action' },
+  { p: 'astro-ops', w: 'ops agents with no tools', s: 'in trial at work' },
   { p: 'nasa-ntrs-mcp', w: "NASA's archive inside Claude", s: 'public repo' },
   { p: 'spotify-esp32', w: 'hardware Spotify controller' },
   { p: 'astrophel-firewall', w: 'default-deny + nightly brief', s: 'since Sep 2026' },

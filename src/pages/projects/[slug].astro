@@ -18,7 +18,7 @@ const c = p.case as CaseStudy;
         <div><p class="mono faint" style="font-size:12px">role</p><p>{c.meta.role}</p></div>
         <div><p class="mono faint" style="font-size:12px">built</p><p>{c.meta.built}</p></div>
         <div><p class="mono faint" style="font-size:12px">stack</p><p>{c.meta.stack}</p></div>
-        <div><p class="mono faint" style="font-size:12px">links</p><p>{c.meta.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>)}</p></div>
+        <div><p class="mono faint" style="font-size:12px">links</p><p>{c.meta.links.length ? c.meta.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>) : 'private, runs at work'}</p></div>
       </div>
     </header>
 
@@ -35,10 +35,10 @@ const c = p.case as CaseStudy;
       <div style="display:flex;flex-direction:column;gap:14px">
         <div class="cards steps" style="grid-template-columns:repeat(3,minmax(0,1fr))">
           {c.steps.map((s) => (
-            <div class="card" style={s.key ? 'border-color:#4a3432' : ''}>
+            <div class="card" style={s.key ? 'border-color:var(--accent-fill)' : ''}>
               <p class="mono" style="font-size:13px">{s.name}</p>
               <p class="muted">{s.does}</p>
-              <p class="foot mono faint" style="font-size:12px">holds: <span class={s.key ? 'accent' : ''}>{s.holds}</span></p>
+              <p class="foot mono faint" style="font-size:12px">holds: <span style={s.key ? 'color:var(--ink)' : ''}>{s.holds}</span></p>
             </div>
           ))}
         </div>
